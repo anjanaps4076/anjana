@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/html">
+{% load static %}
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <link rel="shortcut icon" href="{% static 'images/favicon.png' %}" type="image/x-icon">
+  <title>GLOWY</title>
+
+  <!-- External Styles -->
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.css' %}" />
+  <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+  <link href="{% static 'css/responsive.css' %}" rel="stylesheet" />
+
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .hero_area {
+      background-color: #ffe6f0;
+      padding-bottom: 40px;
+    }
+
+    .heading_container h2 {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #d63384;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    form input[type="text"],
+    form input[type="file"],
+    form input[type="submit"],
+    .send_bt button {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      transition: 0.3s ease;
+    }
+
+    form input:focus,
+    form input[type="submit"]:hover,
+    .send_bt button:hover {
+      border-color: #d63384;
+      box-shadow: 0 0 10px rgba(214, 51, 132, 0.5);
+    }
+
+    form input[type="submit"],
+    .send_bt button {
+      background-color: #d63384;
+      color: white;
+      border: none;
+      font-weight: bold;
+    }
+
+    .map_container img {
+      border-radius: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .map_container img:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero_area">
+    <!-- Header -->
+    <header class="header_section">
+      <nav class="navbar navbar-expand-lg custom_nav-container ">
+        <a class="navbar-brand" href="#"><span>GLOWY</span></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+          <span class=""></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav">
+            <li class="nav-item active"><a class="nav-link" href="adminhome">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="product">Product</a></li>
+            <li class="nav-item"><a class="nav-link" href="">User Details</a></li>
+            <li class="nav-item"><a class="nav-link" href="">Order Details</a></li>
+            <li class="nav-item"><a class="nav-link" href="logout">Logout</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Update Section -->
+    <section class="contact_section layout_padding">
+      <div class="container px-0">
+        <div class="heading_container">
+          <h2>UPDATE PRODUCT</h2>
+        </div>
+      </div>
+      <div class="container container-bg">
+        <div class="row">
+          <div class="col-lg-7 col-md-6 px-0">
+            <div class="map_container">
+              <div class="map-responsive">
+                <img src="{% static 'images/product_home.jpg' %}" alt="product" style="width: 90%; height: 90%; object-fit: cover;" />
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-5 px-0">
+            <form action="../upd/{{data.pk}}" method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <input type="text" name="pro_name" value="{{data.pro_name}}" placeholder="Product Name">
+              <input type="text" name="price" value="{{data.price}}" placeholder="Product Price">
+              <input type="text" name="description" value="{{data.description}}" placeholder="Product Description">
+              <input type="file" name="image">
+              <input type="submit" value="UPDATE">
+              <div class="send_bt">
+                <button type="button" onclick="window.location.href='display'">DISPLAY UPDATED PRODUCTS</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
+  <script src="{% static 'js/bootstrap.js' %}"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="{% static 'js/custom.js' %}"></script>
+</body>
+
+</html>

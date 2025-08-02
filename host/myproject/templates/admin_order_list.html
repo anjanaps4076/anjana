@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>GLOWY</title>
+  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.css' %}" />
+  <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+  <link href="{% static 'css/responsive.css' %}" rel="stylesheet" />
+
+  <style>
+    .badge-info {
+      background-color:  #ff4d4d;;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+
+    body {
+      background: linear-gradient(to right, #ffdde1, #fddde6);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .header_section {
+      background-color: #fff0f5;
+      border-bottom: 2px solid #f7c2d0;
+      padding: 20px 0;
+    }
+
+    .navbar-brand {
+      margin: 0 auto;
+    }
+
+    .navbar-brand span {
+      font-size: 28px;
+      color: #d63384;
+      font-weight: bold;
+    }
+
+    .navbar-nav {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .navbar-nav .nav-link {
+      color: #d63384 !important;
+      font-weight: 500;
+      margin-right: 15px;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #a61e4d !important;
+    }
+
+    h2 {
+      color: #d63384;
+      font-weight: bold;
+    }
+
+    .table-responsive {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    table.table {
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .table thead {
+      background-color: #f06292;
+      color: white;
+    }
+
+    .table tbody tr:hover {
+      background-color: #fff0f5;
+      transition: background 0.3s ease;
+    }
+
+    .btn-info {
+      background-color: #ff69b4;
+      border: none;
+      color: white;
+    }
+
+    .btn-info:hover {
+      background-color: #e75480;
+      color: white;
+    }
+
+    @keyframes fadeInShadow {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+        box-shadow: none;
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    .card.order-card {
+      animation: fadeInShadow 0.8s ease-in-out forwards;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .card.order-card:hover {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .table-responsive {
+        padding: 10px;
+      }
+
+      .navbar-brand {
+        margin: inherit;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero_area">
+    <!-- header section -->
+    <header class="header_section">
+      <nav class="navbar navbar-expand-lg custom_nav-container">
+        <a class="navbar-brand mx-auto" href="#">
+          <span>GLOWY</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse"
+          data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class=""></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="adminhome">Home <span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="product">Product</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="userdetails">User Details</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="admin_order_list">Order Details</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="logout">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Orders Section -->
+    <div class="container mt-5 pt-5">
+      <h2 class="text-center mb-4">All Orders</h2>
+      <div class="row">
+        {% for order in orders %}
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card order-card border-0" style="background-color: #ffe4ec; border-radius: 15px;">
+            <div class="card-body">
+              <h5 class="card-title text-center text-dark mb-3">Order #{{ order.id }}</h5>
+              <p><strong>User:</strong> {{ order.user.username }}</p>
+              <p><strong>Total:</strong> ₹{{ order.total_amount }}</p>
+              <p><strong>Status:</strong> <span class="badge badge-pill badge-info">{{ order.status }}</span></p>
+              <p><strong>Date:</strong> {{ order.date|date:"d M Y H:i" }}</p>
+              <div class="text-center mt-3">
+                <a href="{% url 'admin_order_detail' order.id %}" class="btn btn-sm btn-info">View</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+          <p class="text-center text-muted">No orders available.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="{% static 'js/jquery.min.js' %}"></script>
+  <script src="{% static 'js/popper.min.js' %}"></script>
+  <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'js/custom.js' %}"></script>
+</body>
+
+</html>

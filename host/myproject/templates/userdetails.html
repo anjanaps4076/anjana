@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GLOWY</title>
+  <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      animation: bgChange 10s infinite alternate;
+    }
+
+    @keyframes bgChange {
+      0% { background-color: #ffe6f0; }
+      50% { background-color: #ffd6eb; }
+      100% { background-color: #ffe0f7; }
+    }
+
+    .container {
+      padding: 40px 20px;
+    }
+
+    .card-title {
+      color: #d63384;
+      font-weight: bold;
+    }
+
+    .user-card {
+      background: white;
+      border: 2px solid #ff99cc;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(255, 0, 144, 0.1);
+      padding: 20px;
+      margin-bottom: 30px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .user-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(255, 0, 144, 0.3);
+    }
+
+    .user-card h4 {
+      margin-bottom: 10px;
+      color: #c2185b;
+    }
+
+    .user-info p {
+      margin: 5px 0;
+      font-size: 16px;
+      color: #444;
+    }
+
+    .no-user {
+      text-align: center;
+      color: #d63384;
+      font-style: italic;
+      font-size: 18px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero_area">
+    <header class="header_section">
+      <nav class="navbar navbar-expand-lg custom_nav-container">
+        <a class="navbar-brand" href="index.html">
+          <span>GLOWY</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse"
+          data-target="#navbarSupportedContent">
+          <span class=""></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="adminhome">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="product">PRODUCT</a></li>
+            <li class="nav-item"><a class="nav-link" href="userdetails">USER DETAILS</a></li>
+            <li class="nav-item"><a class="nav-link" href="admin_order_list">ORDER DETAILS</a></li>
+            <li class="nav-item"><a class="nav-link" href="logout">LOGOUT</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <div class="container">
+    <h2 class="text-center mb-5">Registered Users </h2>
+
+    {% for i in data %}
+    <div class="user-card">
+      <h4 class="card-title">{{ i.username }}</h4>
+      <div class="user-info">
+        <p><strong>Name:</strong> {{ i.name }}</p>
+        <p><strong>Email:</strong> {{ i.email }}</p>
+        <p><strong>Phone:</strong> {{ i.phone_num }}</p>
+      </div>
+    </div>
+    {% empty %}
+    <div class="no-user">No users found</div>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

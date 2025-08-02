@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+{% load static %}
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GLOWY - View Products</title>
+
+  <!-- CSS -->
+
+  <link rel="shortcut icon" href="{% static 'images/favicon.png' %}" type="image/x-icon">
+  <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+
+    body {
+  background-color: #fff0f5; /* Light pink background */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Product Box Styling */
+.product-box {
+  border: 1px solid #ffcce0;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  text-align: center;
+  background-color: #ffe6f0; /* Light pink */
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: fadeInUp 0.8s ease;
+}
+
+.product-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
+  background-color: #ffe0eb;
+}
+
+.product-box img {
+  max-height: 200px;
+  object-fit: contain;
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Product Name and Description */
+.product-box h6 {
+  margin-top: 10px;
+  color: #cc0066;
+}
+
+.product-box p {
+  color: #333;
+  font-weight: 600;
+}
+
+/* Category Buttons */
+.category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.category-buttons a {
+  padding: 8px 18px;
+  margin: 5px;
+  background-color: #ff69b4;
+  color: white;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.category-buttons a:hover {
+  background-color: #ff1493;
+}
+
+/* Button Styling */
+.bt_main a {
+  background-color: #ff69b4;
+  color: white;
+  padding: 8px 14px;
+  margin: 4px;
+  border-radius: 8px;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+}
+
+.bt_main a:hover {
+  background-color: #ff1493;
+}
+
+/* Special Buy Now Button */
+a.buy-now {
+  background-color: #ff4500;
+}
+
+a.buy-now:hover {
+  background-color: #e03e00;
+}
+
+
+    .category-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .category-buttons a {
+      padding: 8px 16px;
+      margin: 5px;
+      background-color: #ff69b4;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .category-buttons a:hover {
+      background-color: #ff1493;
+    }
+
+    .product-box {
+      border: 1px solid #eee;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .product-box img {
+      max-height: 200px;
+      object-fit: contain;
+    }
+
+    .product-box h6 {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+    <div class="hero_area">
+    <!-- header section strats -->
+    <header class="header_section">
+      <nav class="navbar navbar-expand-lg custom_nav-container ">
+        <a class="navbar-brand" href="index.html">
+          <span>
+            GLOWY
+          </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class=""></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav  ">
+            <li class="nav-item ">
+              <a class="nav-link" href="userhome">Home <span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="userproduct">
+                Product
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="cart">
+                cart
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="wishlist">
+                wishlist
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="order_details">
+                myorder
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="logout">
+                Logout
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+       <div class="services_section layout_padding">
+      <div class="container">
+          <h1><center>YOUR WISHLIST</center></h1>
+         <div class="services_section2 layout_padding">
+            <div class="row">
+               {% for item in products %}
+               <div class="col-md-3">
+                    <div class="product-box">
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.pro_name }}" style="max-width: 100%; height: 200px;">
+                        <h6> {{ item.product.pro_name }}</h6>
+                        <p>{{ item.product.description }}</p>
+                        <p>Price: {{ item.product.price }}</p>
+
+                        <div class="bt_main">
+                            <div>
+                                <a href="{% url 'remove_from_wishlist' item.id %}" class="btn"><i class="fa fa-heart"></i>Remove</a>
+                            </div>
+                        </div>
+                    </div>
+              </div>
+               {% empty %}
+               <p>No items in your wishlist.</p>
+               {% endfor %}
+            </div>
+
+         </div>
+      </div>
+
+            <script src="{% static 'js/jquery-3.4.1.min.js'%}"></script>
+           <script src="{% static 'js/bootstrap.js'%}"></script></div></div>
+</body>
+
+</html>
+
+
+
+
+

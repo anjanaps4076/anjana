@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8">
+  <title>GLOWY - Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!-- Custom Styling -->
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffd6e2, #fcb6c1);
+    }
+
+    .navbar {
+      background-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 0 0 20px 20px;
+      padding: 10px 40px;
+    }
+
+    .navbar-brand span {
+      color: #d81b60;
+      font-weight: bold;
+      font-size: 28px;
+    }
+
+    .navbar-nav .nav-link {
+      color: #d81b60 !important;
+      font-weight: 600;
+      margin-left: 20px;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #880e4f !important;
+    }
+
+    .profile-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 85vh;
+      padding: 20px;
+    }
+
+    .profile-card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      animation: slideFade 0.6s ease-out forwards;
+      transform: translateY(40px);
+      opacity: 0;
+    }
+
+    .profile-card h2 {
+      color: #d81b60;
+      font-size: 26px;
+      margin-bottom: 25px;
+    }
+
+    .profile-card p {
+      font-size: 17px;
+      margin: 12px 0;
+      color: #444;
+    }
+
+    .profile-card p strong {
+      color: #880e4f;
+    }
+
+    @keyframes slideFade {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar-nav {
+        text-align: center;
+      }
+      .profile-card {
+        padding: 30px 20px;
+        margin-top: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header / Navbar -->
+  <div class="hero_area">
+    <header class="header_section">
+      <nav class="navbar navbar-expand-lg custom_nav-container">
+        <a class="navbar-brand" href="#">
+          <span>GLOWY</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="userhome">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="userproduct">Product</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="wishlist">Wishlist</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="order_details">Order Details</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="logout">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <!-- Profile Content Section -->
+  <section class="profile-section">
+    <div class="profile-card">
+      <h2>Welcome, {{ user.name|title }}</h2>
+      <p><strong>Username:</strong> {{ user.username }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Phone:</strong> {{ user.phone_num }}</p>
+    </div>
+    
+  </section>
+
+</body>
+</html>
